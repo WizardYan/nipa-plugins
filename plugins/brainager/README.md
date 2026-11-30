@@ -1,6 +1,6 @@
 # brainageR for NIPA
 
-Plugin **0.1.1** · brainageR **2.1** · NIPA **3.0.15 or newer**
+Plugin **0.1.2** · brainageR **2.1** · NIPA **3.0.17 or newer**
 
 Predict brain age from one raw T1-weighted MRI per selected target. The plugin
 wraps the Octave/SPM12 container implementation linked by the brainageR authors.
@@ -143,3 +143,11 @@ build, raw-MRI execution and QC review remain to be accepted separately.
 - [Native prediction CSV implementation](https://github.com/james-cole/brainageR/blob/2.1/predict_new_data_gm_wm_csf.R).
 
 Please cite brainageR and relevant upstream software as requested in their documentation.
+# Output names in NIPA
+
+Analysis displays **Brain age prediction** and **Segmentation QC report**, with
+**brainageR · 2.1** beneath each output. These presentation labels distinguish
+brainageR from other brain-age producers without creating new Artifact types.
+Output types, matching attributes, filenames and CSV contents are unchanged;
+historical Artifact records are not rewritten.
+

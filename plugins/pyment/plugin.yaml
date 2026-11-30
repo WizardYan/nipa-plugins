@@ -2,7 +2,7 @@ schema: nipa.plugin/v3
 plugin:
   id: pyment
   name: pyment
-  version: 0.1.0
+  version: 0.1.1
   category: structural
   description: Raw T1w to brain age using FastSurfer preprocessing and pyment 5.1.0, with a CPU execution path.
   repository: https://github.com/estenhl/pyment-public
@@ -22,14 +22,14 @@ transformation:
   outputs:
     brain_age:
       type: table.feature
-      label: pyment brain age prediction
+      label: Brain age prediction
       attributes: {method: pyment, feature_domain: brain_age, unit: years}
       files:
         patterns: ['**/brainage_desc-pyment_prediction.csv']
         label: pyment brain age and model identity
     preprocessed_t1w:
       type: imaging.mri.anatomical.image
-      label: pyment model input crop
+      label: Model input image
       required: false
       when: {keep_preprocessing: true}
       attributes: {contrast: T1w, processing_state: preprocessed, method: pyment_fastsurfer}
@@ -90,6 +90,11 @@ implementation:
   provenance:
     capture: [resolved_inputs, parameters, runtime_requirements, resource_request, execution_identity]
     portable_spec: true
+ui:
+  presentation_version: 1
+  outputs:
+    brain_age: {model_parameter: model}
+    preprocessed_t1w: {model_parameter: model}
 upstream:
 - name: pyment
   version: 5.1.0

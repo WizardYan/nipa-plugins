@@ -2,7 +2,7 @@ schema: nipa.plugin/v3
 plugin:
   id: brainager
   name: brainageR
-  version: 0.1.1
+  version: 0.1.2
   category: structural
   description: Predict brain age and its confidence interval from a raw T1-weighted MRI using brainageR 2.1.
   repository: https://github.com/james-cole/brainageR
@@ -87,6 +87,11 @@ implementation:
   provenance:
     capture: [resolved_inputs, parameters, runtime_requirements, resource_request, execution_identity]
     portable_spec: true
+ui:
+  presentation_version: 1
+  outputs:
+    brain_age: {model: '2.1'}
+    qc_report: {model: '2.1'}
 upstream:
 - name: brainageR
   version: '2.1'

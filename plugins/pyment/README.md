@@ -1,6 +1,6 @@
 # pyment for NIPA
 
-Plugin **0.1.0** · pyment **5.1.0** · NIPA **3.0.15 or newer**
+Plugin **0.1.1** · pyment **5.1.0** · NIPA **3.0.17 or newer**
 
 This plugin processes one reviewed raw T1-weighted image per target through the
 author's FastSurfer preprocessing and pyment prediction pipeline. It supports
@@ -124,3 +124,11 @@ model weights or license files.
 
 The image digest, model ID and actual weight fingerprint are the execution's
 reproducibility anchors; the source commit above documents the inspected interface.
+# Output names in NIPA
+
+Analysis displays **Brain age prediction** and **Model input image**, with
+**pyment · multi-2025** or **pyment · reg-2025** beneath them according to the
+Prediction model setting. The subtitle describes the planned model, not a past
+run. Output types, matching attributes, filenames and CSV contents are unchanged.
+The optional `ui.outputs` metadata is interpreted by NIPA's generic display.
+

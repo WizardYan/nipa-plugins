@@ -1,25 +1,24 @@
 # brainageR
 
-Plugin version **0.1.1** · brainageR **2.1** · Requires **NIPA 3.0.15 or newer**
+Plugin **0.1.2** · Runtime **2.1** · Requires **NIPA 3.0.17 or newer**
 
-Predict brain age from raw T1w MRI; output age, confidence interval, optional brain-PAD and available segmentation QC.
+Predict brain age from one raw T1w MRI per selected target.
 
-[README and runtime setup](brainager/README.md) · [Download package](https://github.com/WizardYan/nipa-plugins/releases/download/brainager-v0.1.1/brainager-0.1.1.nipa-plugin.tar.gz)
+[README, input requirements and runtime setup](brainager/README.md) · [Download package](https://github.com/WizardYan/nipa-plugins/releases/download/brainager-v0.1.2/brainager-0.1.2.nipa-plugin.tar.gz)
 
-SHA-256 `920b28e207654a5dd547bc7439b1d36551244f1fff67f043baddc26f703e66fc`
+SHA-256 `86eb206e53a51b925c25e81e3b76aff2cd1bc409bfb6c4c04d97cb36bfc306a1`
 
-## One-click runtime setup
+## Readable outputs
 
-After updating the plugin, click **Build SIF with Singularity** in its runtime setup panel. Apptainer uses **Install runtime**. NIPA converts the digest-pinned third-party atlasli/brainage OCI image into a local SIF and registers it, using the existing generic runtime installer. Docker is not required on the execution host. Existing SIF registration remains supported.
+**Brain age prediction** and **Segmentation QC report** use the subtitle **brainageR · 2.1**.
+These names appear through NIPA's generic presentation support in Guided, Expert, workflow output nodes and step output panels. Technical Artifact types remain visible as secondary detail. Output names and models are searchable.
 
-## Acceptance status
+Types, compatibility attributes, filenames, scientific commands and historical Artifact records are unchanged. Presentation metadata belongs to this package's `plugin.yaml`; no plugin-specific frontend branch is required.
 
-17 engineering tests passed. Public OCI manifest digest and platform verified, GUI build button visible, and installation API task creation tested with a simulated worker. **The complete real SIF build and real MRI prediction have not been verified.** This image is published by atlasli, not the brainageR authors. No NIPA core change is required.
+## Runtime setup and verification limits
 
-## Files
+Use **Build SIF with Singularity** (**Install runtime** with Apptainer), or register an existing compatible SIF. The package contains no runtime image, model weights or license. The digest-pinned atlasli/brainage image is third party; it is not published by the brainageR authors.
 
-- [plugin.yaml](brainager/plugin.yaml)
-- [run.py](brainager/run.py)
-- [README.md](brainager/README.md)
+Strict isolation checks, reproducible archives and clean installation passed. The 46 combined plugin engineering tests exercise simulated containers and runtime-install workers. The display was verified in an isolated GUI. **Full real SIF builds and real MRI predictions remain unverified.**
 
-[All official plugins](../official-plugins.md)
+[plugin.yaml](brainager/plugin.yaml) · [run.py](brainager/run.py) · [All official plugins](../official-plugins.md)
