@@ -197,6 +197,24 @@
       "runtime_version": "5.1.0",
       "sha256": "cdcb4263dad0f32970cb164a289ba92a7cc6f15c57f23c56550a7c0e73f247b4",
       "version": "0.1.0"
+    },
+    {
+      "id": "pyment",
+      "min_nipa_version": "3.0.17",
+      "name": "pyment",
+      "release_tag": "pyment-v0.1.1",
+      "runtime_version": "5.1.0",
+      "sha256": "e64d8770930d805bd297e6d3a991f95e1c6094581567e169f06c820b7bae0205",
+      "version": "0.1.1"
+    },
+    {
+      "id": "brainager",
+      "min_nipa_version": "3.0.17",
+      "name": "brainageR",
+      "release_tag": "brainager-v0.1.2",
+      "runtime_version": "2.1",
+      "sha256": "86eb206e53a51b925c25e81e3b76aff2cd1bc409bfb6c4c04d97cb36bfc306a1",
+      "version": "0.1.2"
     }
   ],
   "schema": "nipa.official-catalog/v1"
