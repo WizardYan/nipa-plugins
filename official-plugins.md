@@ -14,3 +14,5 @@ Release [v2.3.5](https://github.com/WizardYan/nipa-plugins/releases/tag/v2.3.5) 
 - [brainageR 0.1.2](plugins/brainager.md) — [release](https://github.com/WizardYan/nipa-plugins/releases/tag/brainager-v0.1.2); NIPA 3.0.17+, readable output names and producer/model subtitles; real SIF/MRI acceptance pending.
 
 - [pyment 0.1.1](plugins/pyment.md) — [release](https://github.com/WizardYan/nipa-plugins/releases/tag/pyment-v0.1.1); NIPA 3.0.17+, readable output names and producer/model subtitles; real SIF/MRI acceptance pending.
+
+- [Merge tables 0.1.0](plugins/merge_tables/README.md) — [installable package](https://github.com/WizardYan/nipa-plugins/releases/tag/merge_tables-v0.1.0); NIPA 3.0.19+, selected CSV aggregation with source provenance; no runtime image or license.

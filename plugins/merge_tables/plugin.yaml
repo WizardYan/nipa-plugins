@@ -1,0 +1,55 @@
+schema: nipa.plugin/v3
+plugin:
+  id: merge_tables
+  name: Merge tables
+  version: 0.1.0
+  category: utility
+  description: Append explicitly selected subject/session CSV Artifacts into one CSV with row-level source provenance.
+  authors: [NIPA contributors]
+  license: MIT
+transformation:
+  capability:
+    title: Merge selected CSV tables
+    goal: Append rows from an explicit Artifact selection while retaining source identity
+  planning: {scope: target, class: utility, auto_allowed: false}
+  inputs:
+    tables:
+      type: table
+      source: artifact
+      cardinality: many
+      min_count: 1
+      label: Selected CSV tables
+      description: Use together in Analysis to pass the exact selected Artifacts as a single target. All selected inputs must be primary CSV files.
+  outputs:
+    merged:
+      type: table.feature
+      label: Merged table
+      attributes: {method: merge_tables}
+      files: {patterns: ['**/merged.csv'], label: Merged subject/session CSV}
+    provenance:
+      type: report
+      label: Table merge provenance
+      files: {patterns: ['**/merge_provenance.json'], label: 'Source rows, checksums and execution provenance'}
+  parameters:
+    schema_policy:
+      type: enum
+      default: strict
+      values: [strict, union]
+      label: Column matching
+      option_labels: {strict: Require matching column names, union: Keep all columns and fill missing values}
+      description: Strict accepts reordered columns but rejects missing or extra column names. Union preserves all columns.
+    duplicate_policy:
+      type: enum
+      default: error
+      values: [error, keep_all]
+      label: Multiple tables for one subject/session
+      option_labels: {error: Stop and choose the intended result, keep_all: Keep all selected results with source IDs}
+      description: Multiple rows within one source table are always retained. This setting applies to different source Artifacts sharing a subject/session.
+implementation:
+  entrypoint: run.py
+  enabled: true
+  resources: {cpus: 1, memory_gb: 2, time: '00:30:00', gpu_count: 0}
+  outputs: {root: derivatives/merge_tables}
+  provenance:
+    capture: [resolved_inputs, parameters, execution_identity]
+    portable_spec: true

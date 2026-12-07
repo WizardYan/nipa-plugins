@@ -65,3 +65,7 @@ Build a separate draft called `fmriprep_tutorial` around fMRIPrep 25.2.4. You’
    Click **Save & validate**, then **Run bundled example**. Look for `wrapper-smoke.txt`. This checks that NIPA can start the wrapper, pass it a fixture, and discover the output.
 7. Click **Preview store page** and check the Artifact contracts, runtime, and license. Click **Install plugin** to validate and test the package before registering it. Use **View in Plugin Store** to open the installed page. Use **Download package** in Playground if you want a shareable archive.
 8. On the installed page, check the fMRIPrep runtime and configure the FreeSurfer license. On Windows, use the WSL2 NIPA instance. In **Data**, select one subject or session with T1w and BOLD scans. Use **Preview inputs from this project** in Playground to check the bindings. In **Analyze → Expert**, select **fMRIPrep Tutorial**, review the workflow, and run it. Follow the job in **Activity**. After it completes, use **Results → Browse Artifacts** to find preprocessed BOLD and confounds, and open the HTML report to review the preprocessing.
+
+## Merge tables
+
+[Merge tables 0.1.0](plugins/merge_tables/README.md) combines selected subject/session CSV Artifacts into one CSV with source provenance. Requires **NIPA 3.0.19+**; no SIF or license is needed. Upgrade NIPA, then use Plugin Store → Check for updates → Install plugin. [Package and checksums](https://github.com/WizardYan/nipa-plugins/releases/tag/merge_tables-v0.1.0).
