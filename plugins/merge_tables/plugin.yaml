@@ -2,7 +2,7 @@ schema: nipa.plugin/v3
 plugin:
   id: merge_tables
   name: Merge tables
-  version: 0.1.0
+  version: 0.1.1
   category: utility
   description: Append explicitly selected subject/session CSV Artifacts into one CSV with row-level source provenance.
   authors: [NIPA contributors]
@@ -19,7 +19,7 @@ transformation:
       cardinality: many
       min_count: 1
       label: Selected CSV tables
-      description: Use together in Analysis to pass the exact selected Artifacts as a single target. All selected inputs must be primary CSV files.
+      description: Select the CSV Artifacts and choose Use in Analysis to pass them together as a single target. All selected inputs must be primary CSV files.
   outputs:
     merged:
       type: table.feature
@@ -46,6 +46,7 @@ transformation:
       option_labels: {error: Stop and choose the intended result, keep_all: Keep all selected results with source IDs}
       description: Multiple rows within one source table are always retained. This setting applies to different source Artifacts sharing a subject/session.
 implementation:
+  executor: local
   entrypoint: run.py
   enabled: true
   resources: {cpus: 1, memory_gb: 2, time: '00:30:00', gpu_count: 0}

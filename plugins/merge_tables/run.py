@@ -60,7 +60,7 @@ def selection(manifest):
     scope = manifest.get('target_scope', {})
     ids = scope.get('artifact_ids', [])
     if scope.get('kind') not in {'artifact-set', 'group'} or not ids or len(ids) != len(set(ids)):
-        raise ValueError('Select CSV Artifacts in Data and choose Use together in Analysis')
+        raise ValueError('Select CSV Artifacts in Data and choose Use in Analysis')
     key = f"{manifest['subject']}/{manifest['session']}"
     port = manifest.get('bindings', {}).get('tables', {})
     raw = port.get('targets', {}).get(key, [])

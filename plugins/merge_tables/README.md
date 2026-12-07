@@ -1,4 +1,4 @@
-# Merge tables 0.1.0
+# Merge tables 0.1.1
 
 Append explicitly selected CSV Artifacts across subjects and sessions into one
 dataset-level CSV. This plugin uses Python's standard library; no SIF, scientific
@@ -6,14 +6,15 @@ runtime, license, NIPA imports or direct database access is needed.
 
 ## Use in NIPA
 
-Requires **NIPA 3.0.19 or newer**, which supports **Use together in Analysis**
-and input Artifact metadata snapshots. Earlier cores do not support this plugin.
+Requires **NIPA 3.0.20 or newer**, supporting plugin-defined execution policy
+and the unified **Use in Analysis** action. Version 0.1.0 remains available
+for NIPA 3.0.19 with its original site-executor policy.
 
-1. Install this package through Plugin Store's package installer.
+1. In Plugin Store, choose **Check for updates**, then install or update Merge tables.
 2. In Data → By Artifact type, check the CSV Artifacts to merge. Review selection
    includes selected files outside the current filters; clear any unwanted files.
-3. Choose **Use together in Analysis**. This creates one explicit Artifact-set
-   target containing exactly the selected IDs (up to 500).
+3. Choose **Use in Analysis**. With multiple Artifacts selected this creates one
+   explicit Artifact-set target containing exactly the selected IDs (up to 500).
 4. In Expert, choose **Merge tables**, set the policies and use it as the workflow
    goal. Review and run the workflow. A session-level target is intentionally
    refused: this operation requires the explicit set of files.
@@ -68,13 +69,18 @@ their subject/session labels and separate source Artifact/execution IDs.
 
 ## Validation status
 
-Fourteen plugin engineering tests passed, including an actual local NIPA
-execution, output registration and lineage queries, with 378 core regressions
+Sixteen plugin engineering tests passed, including actual local NIPA executions
+on local, Slurm-configured and unconfigured sites, output registration and
+lineage queries, with 397 core regressions
 and reproducible builds. An isolated GUI run verified selection of two source
 CSVs, Expert review/execution, run-filtered outputs and the two upstream lineage
 links; a third unselected table was excluded. Testing uses synthetic CSVs and
 requires no MRI pipeline. Switching from Guided to Expert requires a fresh
 review; the separate CSV popup viewer was not verified.
 
-Install NIPA 3.0.19+, then choose **Plugin Store → Check for updates → Install
-plugin** for Merge tables. No runtime image or license setup is required.
+The manifest declares `implementation.executor: local`. Merge execution runs
+on the machine hosting the NIPA server, even when the site's scientific
+executor is Slurm; no `sbatch` submission or site-wide executor change is needed.
+Activity, cancellation, output registration and provenance use the normal NIPA
+execution records. Local unavailability is reported, with no silent Slurm
+fallback. No runtime image or license setup is required.
