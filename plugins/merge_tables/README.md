@@ -1,8 +1,15 @@
-# Merge tables 0.3.0
+# Merge tables 0.3.1
 
 Combine selected CSV Artifacts into one CSV. No parameters, SIF or license are
-required. Runs locally on the NIPA server, including sites configured for Slurm.
+required. Uses the execution backend configured in NIPA Administration → Compute.
+Local sites run the merge on the NIPA server; Slurm sites submit it to Slurm.
+The plugin does not override the site executor. On Slurm, selected CSVs and the
+output directory must be accessible from the compute node, and Python 3 must
+be available in the job environment.
 Requires NIPA 3.0.20 or newer.
+
+Version 0.3.1 removes the local-only executor override from 0.3.0. Refresh and
+review the workflow after updating; existing runs and outputs are unchanged.
 
 ## Use
 

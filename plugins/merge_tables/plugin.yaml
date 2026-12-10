@@ -2,7 +2,7 @@ schema: nipa.plugin/v3
 plugin:
   id: merge_tables
   name: Merge tables
-  version: 0.3.0
+  version: 0.3.1
   category: utility
   description: Combine selected CSV tables into one CSV containing subject, session and the original variables.
   authors: [NIPA contributors]
@@ -28,7 +28,6 @@ transformation:
       files: {patterns: ['**/merged.csv'], label: Merged subject/session CSV}
   parameters: {}
 implementation:
-  executor: local
   entrypoint: run.py
   enabled: true
   resources: {cpus: 1, memory_gb: 2, time: '00:30:00', gpu_count: 0}

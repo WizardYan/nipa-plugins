@@ -68,8 +68,8 @@ Build a separate draft called `fmriprep_tutorial` around fMRIPrep 25.2.4. You’
 
 ## Merge tables
 
-[Merge tables 0.1.0](plugins/merge_tables/README.md) combines selected subject/session CSV Artifacts into one CSV with source provenance. Requires **NIPA 3.0.19+**; no SIF or license is needed. Upgrade NIPA, then use Plugin Store → Check for updates → Install plugin. [Package and checksums](https://github.com/WizardYan/nipa-plugins/releases/tag/merge_tables-v0.1.0).
+[Merge tables 0.3.1](plugins/merge_tables/README.md) combines selected subject/session CSV Artifacts into one CSV containing `subject`, `session` and original variables, with source provenance retained separately. Requires **NIPA 3.0.20+**; no SIF or license is needed.
 
-## Merge tables 0.1.1 update
+Version 0.3.1 inherits NIPA's executor setting: **Local** runs on the NIPA server; **Slurm** submits to Slurm. It removes the forced-local behavior in 0.1.1 through 0.3.0. Slurm jobs need access to the selected CSVs, output directory and Python 3. Refresh and review the workflow after updating.
 
-[Merge tables 0.1.1](plugins/merge_tables/README.md) runs locally on the NIPA server by default, including Slurm sites. Requires **NIPA 3.0.20+**. Select CSV Artifacts and choose **Use in Analysis**. No SIF or license is required. [Package and checksums](https://github.com/WizardYan/nipa-plugins/releases/tag/merge_tables-v0.1.1). Version 0.1.0 remains available for NIPA 3.0.19.
+Use **Plugin Store → Check for updates → Update**. [Package and checksums](https://github.com/WizardYan/nipa-plugins/releases/tag/merge_tables-v0.3.1). Older releases remain available for reproducibility.
