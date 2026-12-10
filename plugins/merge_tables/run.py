@@ -52,8 +52,6 @@ def read_header(reader, path):
         raise ValueError(f'Missing or invalid CSV header: {path.name}')
     if len(set(header)) != len(header):
         raise ValueError(f'Duplicate CSV column names: {path.name}')
-    if set(header) & set(SOURCE_COLUMNS):
-        raise ValueError(f'Reserved provenance column in input: {path.name}')
     return header
 
 
@@ -97,17 +95,10 @@ def bind_identity(values, entities, path):
         values[key] = supplied if identity(supplied, key) else expected
 
 
-def prepare_sources(sources, directory, schema_policy, duplicate_policy):
+def prepare_sources(sources, directory):
     """Freeze inputs before parsing; the published hash describes parsed bytes."""
-    columns, prepared, seen = [], [], {}
+    columns, prepared = [], []
     for number, (artifact, path) in enumerate(sources):
-        entities = artifact.get('entities') or {}
-        pair = tuple(identity(entities.get(key), key) for key in ('subject', 'session'))
-        # Unknown identities do not establish that two files belong to one sample.
-        if pair[0] and duplicate_policy == 'error' and pair in seen:
-            raise ValueError(f'Multiple selected tables for subject/session {pair}: {seen[pair]}, {artifact["id"]}. Choose one or explicitly Keep all.')
-        if pair[0]:
-            seen[pair] = artifact['id']
         before = fingerprint(path)
         digest = checksum(path)
         snapshot = directory / f'{number}.csv'
@@ -116,39 +107,34 @@ def prepare_sources(sources, directory, schema_policy, duplicate_policy):
             raise ValueError(f'Input changed while reading: {path.name}')
         with snapshot.open(encoding='utf-8-sig', newline='') as stream:
             header = read_header(csv.reader(stream, strict=True), path)
-        data_columns = [column for column in header if column not in {'subject', 'session'}]
-        if schema_policy == 'strict' and prepared and set(data_columns) != set(prepared[0]['data_columns']):
-            raise ValueError(f'CSV columns differ: {path.name}. Choose Keep all columns to merge differing schemas.')
+        data_columns = [column for column in header if column not in {'subject', 'session', *SOURCE_COLUMNS}]
         columns.extend(column for column in data_columns if column not in columns)
         prepared.append(dict(artifact=artifact, path=path, snapshot=snapshot, header=header,
                              data_columns=data_columns, fingerprint=before, sha256=digest))
     return columns, prepared
 
 
-def merge(manifest, destination, *, schema_policy='strict', duplicate_policy='error'):
-    """Publish a complete CSV and provenance sidecar, or leave no result folder."""
-    if schema_policy not in {'strict', 'union'} or duplicate_policy not in {'error', 'keep_all'}:
-        raise ValueError('Invalid merge policy')
+def merge(manifest, destination):
+    """Append all selected rows with a union schema; keep audit metadata separate."""
     destination = Path(destination)
     if destination.exists():
         raise FileExistsError('A result already exists for this attempt')
     sources = selection(manifest)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.merge-', dir=destination.parent) as temporary:
-        columns, prepared = prepare_sources(sources, Path(temporary), schema_policy, duplicate_policy)
+        columns, prepared = prepare_sources(sources, Path(temporary))
         work = Path(temporary)/'result';work.mkdir()
         output = work/'merged.csv'
         provenance = {'schema': 'nipa.table-merge/v1', 'execution_id': manifest.get('execution_id'),
             'attempt_id': manifest.get('attempt_id'), 'workflow_run_id': manifest.get('workflow_run_id'),
-            'parameters': {'schema_policy': schema_policy, 'duplicate_policy': duplicate_policy},
+            'merge_mode': 'append_rows_union_columns',
             'source_artifact_ids': [artifact['id'] for artifact, _ in sources], 'sources': [], 'rows': 0}
-        fields = ['subject', 'session', *columns, *SOURCE_COLUMNS]
+        fields = ['subject', 'session', *columns]
         with output.open('x', encoding='utf-8', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n');writer.writeheader()
             for source in prepared:
                 artifact, path = source['artifact'], source['path']
-                entities, origin = artifact.get('entities', {}), artifact.get('provenance', {})
-                generator = origin.get('generator') or {}
+                entities = artifact.get('entities') or {}
                 count = 0;start = provenance['rows'] + 1
                 with source['snapshot'].open(encoding='utf-8-sig', newline='') as incoming:
                     reader = csv.reader(incoming, strict=True)
@@ -158,12 +144,9 @@ def merge(manifest, destination, *, schema_policy='strict', duplicate_policy='er
                         if not row:continue
                         if len(row) != len(source['header']):
                             raise ValueError(f'Malformed CSV row in {path.name}, line {reader.line_num}')
-                        values = dict(zip(source['header'], row))
+                        values = {key: value for key, value in zip(source['header'], row) if key not in SOURCE_COLUMNS}
                         if any('\x00' in value for value in row):raise ValueError(f'NUL byte in CSV: {path.name}')
                         bind_identity(values, entities, path)
-                        values.update(zip(SOURCE_COLUMNS, (artifact['id'], origin.get('execution_id') or '',
-                            origin.get('workflow_run_id') or '', generator.get('transformation') or '',
-                            str(path), str(count + 1))))
                         writer.writerow(values);count += 1;provenance['rows'] += 1
                 if not count:raise ValueError(f'CSV contains no data rows: {path.name}')
                 if source['fingerprint'] != fingerprint(path):
@@ -186,12 +169,12 @@ def merge(manifest, destination, *, schema_policy='strict', duplicate_policy='er
 def main():
     manifest = json.loads(Path(os.environ['NIPA_INPUT_MANIFEST']).read_text(encoding='utf-8'))
     parameters = json.loads(os.environ.get('NIPA_PARAMETERS_JSON') or '{}')
-    if set(parameters) - {'schema_policy', 'duplicate_policy'}:raise ValueError('Unknown merge parameter')
+    if parameters:raise ValueError('Merge tables has no parameters. Refresh the workflow after updating the plugin.')
     identifiers = [os.environ['NIPA_EXECUTION_ID'], os.environ['NIPA_ATTEMPT_ID']]
     if any(not re.fullmatch(r'[A-Za-z0-9_-]{1,160}', value) for value in identifiers):
         raise ValueError('Invalid execution/attempt identity')
     destination = Path(os.environ['NIPA_OUTPUT_DIR'])/'collections'/identifiers[0]/identifiers[1]
-    report = merge(manifest, destination, **parameters)
+    report = merge(manifest, destination)
     print(f'Merged {len(report["sources"])} CSV Artifacts and {report["rows"]} rows: {destination / "merged.csv"}')
 
 

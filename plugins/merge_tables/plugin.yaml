@@ -2,15 +2,15 @@ schema: nipa.plugin/v3
 plugin:
   id: merge_tables
   name: Merge tables
-  version: 0.2.0
+  version: 0.3.0
   category: utility
-  description: Append explicitly selected subject/session CSV Artifacts into one CSV with row-level source provenance.
+  description: Combine selected CSV tables into one CSV containing subject, session and the original variables.
   authors: [NIPA contributors]
   license: MIT
 transformation:
   capability:
     title: Merge selected CSV tables
-    goal: Append rows from an explicit Artifact selection while retaining source identity
+    goal: Combine selected CSV rows into a single subject/session table
   planning: {scope: target, class: utility, auto_allowed: false}
   inputs:
     tables:
@@ -26,25 +26,7 @@ transformation:
       label: Merged table
       attributes: {method: merge_tables}
       files: {patterns: ['**/merged.csv'], label: Merged subject/session CSV}
-    provenance:
-      type: report
-      label: Table merge provenance
-      files: {patterns: ['**/merge_provenance.json'], label: 'Source rows, checksums and execution provenance'}
-  parameters:
-    schema_policy:
-      type: enum
-      default: strict
-      values: [strict, union]
-      label: Column matching
-      option_labels: {strict: Require matching column names, union: Keep all columns and fill missing values}
-      description: Match data columns regardless of order. Optional subject/session columns are filled from Artifact metadata. Union keeps differing data columns with blank cells.
-    duplicate_policy:
-      type: enum
-      default: error
-      values: [error, keep_all]
-      label: Multiple tables for one subject/session
-      option_labels: {error: Stop and choose the intended result, keep_all: Keep all selected results with source IDs}
-      description: Multiple rows within one source table are always retained. Stop only when different source Artifacts have the same known subject/session; unknown identities are not treated as duplicates.
+  parameters: {}
 implementation:
   executor: local
   entrypoint: run.py
