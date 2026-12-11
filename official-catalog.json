@@ -260,6 +260,15 @@
       "version": "0.3.1",
       "id": "merge_tables",
       "sha256": "895aa512cb786251d936e035e62fd5f2c430f3b441a89a660ea032f5b820c40e"
+    },
+    {
+      "version": "0.3.2",
+      "runtime_version": "python3",
+      "sha256": "b9ed7a5531ccba0437bc5d336eb7314e4550f59f1472736cc7b3c1353d0879da",
+      "id": "merge_tables",
+      "release_tag": "merge_tables-v0.3.2",
+      "min_nipa_version": "3.0.20",
+      "name": "Merge tables"
     }
   ],
   "schema": "nipa.official-catalog/v1"
