@@ -1,4 +1,4 @@
-# Merge tables 0.3.1
+# Merge tables 0.3.2
 
 Combine selected CSV Artifacts into one CSV. No parameters, SIF or license are
 required. Uses the execution backend configured in NIPA Administration → Compute.
@@ -10,6 +10,12 @@ Requires NIPA 3.0.20 or newer.
 
 Version 0.3.1 removes the local-only executor override from 0.3.0. Refresh and
 review the workflow after updating; existing runs and outputs are unchanged.
+
+Version 0.3.2 accepts both imported CSV resources (`primary`) and generated CSV
+resources (`output`), including outputs from brainageR, pyment and Merge tables.
+Each selected Artifact must contain exactly one CSV among these resource roles.
+Non-CSV auxiliary resources are ignored; multiple candidate CSVs cause an error
+identifying the Artifact instead of silently selecting a file.
 
 ## Use
 

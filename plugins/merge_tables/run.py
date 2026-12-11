@@ -31,10 +31,16 @@ def checksum(path):
 
 
 def local_csv(binding):
-    primary = [item for item in binding.get('resources', []) if item.get('role') == 'primary']
-    if len(primary) != 1:
-        raise ValueError('Each selected table must have exactly one primary resource')
-    locator = primary[0]['locator']
+    # Imported files use primary; generated Artifacts normally use output.
+    # Select the CSV itself, ignoring non-CSV auxiliary files, without guessing
+    # when an Artifact contains several candidate tables.
+    candidates = [item for item in binding.get('resources', [])
+                  if item.get('role') in {'primary', 'output'}
+                  and Path(unquote(urlparse((item.get('locator') or {}).get('uri', '')).path)).suffix.lower() == '.csv']
+    if len(candidates) != 1:
+        aid = binding.get('artifact_id') or 'unknown'
+        raise ValueError(f'Table Artifact {aid} must have exactly one CSV resource with role primary or output; found {len(candidates)}')
+    locator = candidates[0]['locator']
     parsed = urlparse(locator['uri'])
     if locator.get('backend') != 'local' or parsed.scheme != 'file' or parsed.netloc not in ('', 'localhost'):
         raise ValueError('Only local CSV resources are supported')

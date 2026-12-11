@@ -2,7 +2,7 @@ schema: nipa.plugin/v3
 plugin:
   id: merge_tables
   name: Merge tables
-  version: 0.3.1
+  version: 0.3.2
   category: utility
   description: Combine selected CSV tables into one CSV containing subject, session and the original variables.
   authors: [NIPA contributors]
@@ -19,7 +19,7 @@ transformation:
       cardinality: many
       min_count: 1
       label: Selected CSV tables
-      description: Select the CSV Artifacts and choose Use in Analysis to pass them together as a single target. All selected inputs must be primary CSV files.
+      description: Select CSV Artifacts and choose Use in Analysis to pass them together as a single target. Each input must contain exactly one CSV resource with role primary or output.
   outputs:
     merged:
       type: table.feature
