@@ -1,0 +1,70 @@
+schema: nipa.plugin/v3
+plugin:
+  id: mriqc
+  name: MRIQC
+  version: 0.1.0
+  category: quality_control
+  description: Inspect raw BIDS MRI scans with participant-level image quality metrics and visual reports.
+  authors: [NIPA contributors]
+transformation:
+  capability:
+    title: MRI image quality assessment
+    goal: Review raw MRI image quality per scan
+  inputs:
+    t1w: {type: imaging.mri.anatomical.image, attributes: {contrast: T1w}, source: dataset, cardinality: many, required: false, label: Raw T1w scans}
+    t2w: {type: imaging.mri.anatomical.image, attributes: {contrast: T2w}, source: dataset, cardinality: many, required: false, label: Raw T2w scans}
+    bold: {type: imaging.mri.functional.bold, source: dataset, cardinality: many, required: false, label: Raw BOLD runs}
+    dwi: {type: imaging.mri.diffusion.dwi, source: dataset, cardinality: many, required: false, label: Raw diffusion scans with gradients}
+  outputs:
+    metrics:
+      type: qc
+      label: MRIQC image quality metrics
+      attributes: {method: mriqc, format: parquet}
+      files: {patterns: ['**/*+iqms.parquet'], label: Per-scan quality metrics}
+    report:
+      type: report
+      label: MRIQC visual report
+      attributes: {method: mriqc, report_type: quality_control, format: HTML}
+      files: {patterns: ['**/reports/*.html'], label: Visual quality assessment}
+    metadata:
+      type: qc
+      label: MRIQC metric definitions and provenance
+      attributes: {method: mriqc, format: JSON}
+      files: {patterns: ['**/*+iqms.json'], label: Metric schema and provenance}
+  parameters: {}
+implementation:
+  entrypoint: run.py
+  enabled: true
+  resources: {cpus: 4, memory_gb: 16, time: '04:00:00', gpu_count: 0, scratch_gb: 32}
+  runtime:
+    requirements:
+    - id: mriqc-26.1.1
+      kind: container
+      version: '26.1.1'
+      acquisition: managed
+      binding_env: MRIQC_SIF
+      runtimes: [singularity, apptainer]
+      sources:
+      - uri: docker://nipreps/mriqc@sha256:1681044b678caba0de8b4df8a7f33f83a38173098d468acfb885cb29a4efe15c
+        digest: sha256:1681044b678caba0de8b4df8a7f33f83a38173098d468acfb885cb29a4efe15c
+        official: true
+      discovery:
+        filename_patterns: ['*mriqc*26.1.1*.sif']
+      capabilities: [mriqc.participant]
+  outputs: {root: derivatives/mriqc}
+  provenance:
+    capture: [resolved_inputs, parameters, runtime_requirements, resource_request, execution_identity]
+    portable_spec: true
+ui:
+  presentation_version: 1
+  outputs:
+    metrics: {model: '26.1.1'}
+    report: {model: '26.1.1'}
+    metadata: {model: '26.1.1'}
+upstream:
+- name: MRIQC
+  version: '26.1.1'
+  runtime_requirement: mriqc-26.1.1
+  homepage: https://mriqc.readthedocs.io/
+  license: Apache-2.0
+  redistribution: {mode: reference_only, permitted: false}
