@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """NIPA MRIQC participant adapter. No NIPA or neuroimaging imports required."""
 import json
+from decimal import Decimal, InvalidOperation
 import os
 from pathlib import Path
 import re
@@ -10,6 +11,20 @@ import sys
 import tempfile
 
 PORTS = {"T1w": "anat", "T2w": "anat", "bold": "func", "dwi": "dwi"}
+
+
+def memory_argument(env):
+    # MRIQC 26.1.1 accepts integer quantities, with decimal SI unit scales.
+    try:
+        gb = (Decimal(env["NIPA_MEMORY_GB"]) if env.get("NIPA_MEMORY_GB")
+              else Decimal(env.get("NIPA_MEMORY_MB", "16384")) / 1024)
+    except InvalidOperation as exc:
+        raise ValueError("Invalid MRIQC memory request") from exc
+    if not gb.is_finite() or gb < Decimal("0.001"):
+        raise ValueError("MRIQC requires a positive memory request of at least 1 MB")
+    if gb == int(gb):
+        return f"{int(gb)}G"
+    return f"{int(gb * 1000)}M"
 
 
 def inputs():
@@ -128,7 +143,7 @@ def run(subject, session):
     if dest.is_relative_to(root) or work.is_relative_to(root) or dest.exists():
         raise ValueError("Use fresh output and scratch directories outside the raw BIDS dataset.")
     cpus = int(os.getenv("NIPA_CPUS", "4"))
-    memory = float(os.getenv("NIPA_MEMORY_GB") or int(os.getenv("NIPA_MEMORY_MB", "16384")) / 1024)
+    memory = memory_argument(os.environ)
     with tempfile.TemporaryDirectory(dir=work, prefix="mriqc-") as tmp:
         scratch = Path(tmp)
         data, out = scratch / "data", scratch / "out"
@@ -142,7 +157,7 @@ def run(subject, session):
                str(image), "/data", "/out", "participant", "--participant-label", subject[4:],
                "-m", *sorted(set(scans.values())), "--no-sub", "--notrack", "--no-datalad-get",
                "--nprocs", str(cpus), "--omp-nthreads", str(min(cpus, 4)),
-               "--mem", str(memory), "-w", "/work"]
+               "--mem", memory, "-w", "/work"]
         if session != "no-session":
             cmd.extend(["--session-id", session[4:]])
         print(f"MRIQC participant QC for {len(scans)} scan(s)", flush=True)

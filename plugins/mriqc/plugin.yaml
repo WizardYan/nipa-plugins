@@ -2,7 +2,7 @@ schema: nipa.plugin/v3
 plugin:
   id: mriqc
   name: MRIQC
-  version: 0.1.0
+  version: 0.1.1
   category: quality_control
   description: Inspect raw BIDS MRI scans with participant-level image quality metrics and visual reports.
   authors: [NIPA contributors]

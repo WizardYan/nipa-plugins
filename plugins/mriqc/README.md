@@ -1,10 +1,12 @@
-# MRIQC 0.1.0 for NIPA 3
+# MRIQC 0.1.1 for NIPA 3
+
+Version 0.1.1 fixes memory argument parsing in MRIQC 26.1.1. Existing SIFs can be reused.
 
 Run participant-level [MRIQC 26.1.1](https://mriqc.readthedocs.io/en/stable/usage.html) on raw BIDS sessions. A reviewer interprets the supplied metrics and images. This plugin does not validate BIDS compliance, assign pass/fail labels, exclude data, or run group analysis.
 
 ## Setup and use
 
-1. In the same environment and storage configuration as your NIPA service, run `nipa3 plugin install /path/to/mriqc-0.1.0.nipa-plugin.tar.gz`.
+1. In the same environment and storage configuration as your NIPA service, run `nipa3 plugin install /path/to/mriqc-0.1.1.nipa-plugin.tar.gz`. Add `--replace` when upgrading.
 2. In Plugin Store, open MRIQC. Build the SIF from the pinned nipreps/mriqc image or register a matching 26.1.1 SIF. Use Singularity or Apptainer. No FreeSurfer license is needed.
 3. Attach a raw BIDS dataset. Select subjects or sessions in Data → By folder → BIDS dataset. In Analysis → Expert choose **MRI image quality assessment**. Review the targets and confirm. NIPA chooses the executor.
 4. Inspect **MRIQC visual report** under report and **MRIQC image quality metrics** under qc. Keep the JSON metric definitions alongside the Parquet data.
