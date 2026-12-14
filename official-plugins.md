@@ -20,3 +20,7 @@ Release [v2.3.5](https://github.com/WizardYan/nipa-plugins/releases/tag/v2.3.5) 
 ## Merge tables 0.1.1 update
 
 [Merge tables 0.1.1](plugins/merge_tables/README.md) runs locally on the NIPA server by default, including Slurm sites. Requires **NIPA 3.0.20+**. Select CSV Artifacts and choose **Use in Analysis**. No SIF or license is required. [Package and checksums](https://github.com/WizardYan/nipa-plugins/releases/tag/merge_tables-v0.1.1). Version 0.1.0 remains available for NIPA 3.0.19.
+
+## MRIQC 0.1.0
+
+[MRIQC](plugins/mriqc/README.md) produces participant-level quality metrics and visual reports for raw BIDS MRI scans. Requires NIPA 3.0.36+ and MRIQC 26.1.1. Installation and simulated integration tested. Real scan validation is pending. [Package and checksum](https://github.com/WizardYan/nipa-plugins/releases/tag/mriqc-v0.1.0).

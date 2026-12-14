@@ -73,3 +73,7 @@ Build a separate draft called `fmriprep_tutorial` around fMRIPrep 25.2.4. You’
 Version 0.3.2 fixes generated CSV inputs: both primary and output resource roles are accepted; ambiguous CSV resources produce an explicit Artifact-specific error. It retains NIPA's executor setting: **Local** runs on the NIPA server; **Slurm** submits to Slurm. It removes the forced-local behavior in 0.1.1 through 0.3.0. Slurm jobs need access to the selected CSVs, output directory and Python 3. Refresh and review the workflow after updating.
 
 Use **Plugin Store → Check for updates → Update**. [Package and checksums](https://github.com/WizardYan/nipa-plugins/releases/tag/merge_tables-v0.3.2). Older releases remain available for reproducibility.
+
+## MRIQC 0.1.0
+
+[MRIQC](plugins/mriqc/README.md) produces participant-level quality metrics and visual reports for raw BIDS MRI scans. Requires NIPA 3.0.36+ and MRIQC 26.1.1. Installation and simulated integration tested. Real scan validation is pending. [Package and checksum](https://github.com/WizardYan/nipa-plugins/releases/tag/mriqc-v0.1.0).
