@@ -74,6 +74,6 @@ Version 0.3.2 fixes generated CSV inputs: both primary and output resource roles
 
 Use **Plugin Store → Check for updates → Update**. [Package and checksums](https://github.com/WizardYan/nipa-plugins/releases/tag/merge_tables-v0.3.2). Older releases remain available for reproducibility.
 
-## MRIQC 0.1.0
+## MRIQC 0.1.1
 
-[MRIQC](plugins/mriqc/README.md) produces participant-level quality metrics and visual reports for raw BIDS MRI scans. Requires NIPA 3.0.36+ and MRIQC 26.1.1. Installation and simulated integration tested. Real scan validation is pending. [Package and checksum](https://github.com/WizardYan/nipa-plugins/releases/tag/mriqc-v0.1.0).
+[MRIQC](plugins/mriqc/README.md) produces participant-level quality metrics and visual reports for raw BIDS MRI scans. Requires NIPA 3.0.36+ and MRIQC 26.1.1. This patch fixes memory argument parsing. Existing MRIQC 26.1.1 SIFs can be reused. Full scan validation is pending. [Package and checksum](https://github.com/WizardYan/nipa-plugins/releases/tag/mriqc-v0.1.1).

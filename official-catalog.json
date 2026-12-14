@@ -278,6 +278,15 @@
       "release_tag": "mriqc-v0.1.0",
       "sha256": "5ab3069870fbf5e58ff3cb37bb6be39c001a73ac53e8170eb7d6247a8fa40793",
       "min_nipa_version": "3.0.36"
+    },
+    {
+      "id": "mriqc",
+      "name": "MRIQC",
+      "version": "0.1.1",
+      "runtime_version": "26.1.1",
+      "release_tag": "mriqc-v0.1.1",
+      "sha256": "2422479a16a9458de014b532306d0b64f726642bee2a408a879d7c5973ce3559",
+      "min_nipa_version": "3.0.36"
     }
   ],
   "schema": "nipa.official-catalog/v1"
